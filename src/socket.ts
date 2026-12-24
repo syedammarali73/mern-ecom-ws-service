@@ -1,11 +1,17 @@
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
+import config from 'config';
 
 const wsServer = createServer();
 
+const ALLOWED_DOMAINS = [
+    config.get('frontend.clientUI'),
+    config.get('frontend.adminUI'),
+];
+
 const io = new Server(wsServer, {
     cors: {
-        origin: 'http://localhost:5173',
+        origin: ALLOWED_DOMAINS as string[],
     },
 });
 
